@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İYİ Kİ DOĞDUN KRALİÇE HEDİYE! 💖</title>
+    
+    <style>
+        /* FONTLAR */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --primary-color: #FF69B4; /* Sıcak Pembe */
+            --secondary-color: #FFD700; /* Altın Sarısı */
+            --tertiary-color: #A020F0; /* Mor */
+            --background-dark: rgba(10, 10, 30, 0.8); /* Koyu Arkaplan */
+            --text-color-light: #F0F0F0; /* Açık Metin */
+            --box-bg-gradient-start: rgba(255, 255, 255, 0.1);
+            --box-bg-gradient-end: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0; padding: 0; height: 100vh; width: 100vw;
+            display: flex; justify-content: center; align-items: center;
+            background-image: url('background.jpg'); 
+            background-size: cover; 
+            background-position: center;
+            background-attachment: fixed; 
+            color: var(--text-color-light); 
+            font-family: 'Open Sans', sans-serif;
+            text-align: center;
+            overflow: hidden; 
+            position: relative;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--background-dark); 
+            z-index: 1;
+        }
+
+        .celebration-box {
+            position: relative; 
+            z-index: 10;
+            /* YENİ: ÇOK DAHA GENİŞ KUTU BOYUTLANDIRMASI */
+            max-width: 98vw; /* Neredeyse tam ekran */
+            max-height: 95vh; 
+            width: clamp(300px, 90vw, 1100px); /* Maksimum genişlik 1100px'e yükseltildi */
+            height: auto; 
+            box-sizing: border-box; 
+            
+            padding: clamp(25px, 5vw, 60px); 
+            border-radius: 30px; 
+            background: linear-gradient(135deg, var(--box-bg-gradient-start), var(--box-bg-gradient-end));
+            backdrop-filter: blur(10px); 
+            box-shadow: 0 0 80px var(--primary-color), 0 0 40px var(--secondary-color), inset 0 0 20px rgba(255,255,255,0.2);
+            border: 6px solid var(--primary-color); 
+            
+            opacity: 0; 
+            transform: scale(0.9) translateY(20px); 
+            animation: appearScaleUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards 1.5s; 
+            
+            overflow-y: auto; /* İçerik taşarsa dikey kaydırma eklendi */
+        }
+
+        @keyframes appearScaleUp {
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; 
+            /* Başlık font boyutu biraz küçültüldü */
+            font-size: clamp(1.8em, 4vw, 3.2em); 
+            margin-bottom: clamp(10px, 2vw, 25px);
+            color: var(--secondary-color); 
+            text-shadow: 0 0 25px var(--secondary-color), 0 0 15px rgba(255, 215, 0, 0.7); 
+            animation: pulseText 2s infinite alternate, fadeInDown 1s ease-out 2s forwards;
+            opacity: 0; 
+            transform: translateY(-20px);
+        }
+
+        @keyframes fadeInDown {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #messageText {
+            font-family: 'Open Sans', sans-serif; 
+            font-weight: 400; 
+            
+            /* YENİ: Metin font boyutu küçültüldü */
+            font-size: clamp(1.0em, 1.8vw, 1.4em); 
+            line-height: 1.7; 
+            margin-top: clamp(15px, 3vw, 40px);
+            color: var(--text-color-light); 
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 1.5s ease-out 2.5s forwards;
+            opacity: 0; 
+            text-align: left; 
+            padding: 0 10px; 
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* --- ANİMASYON VE EFEKTLER (Aynı kaldı) --- */
+        @keyframes confettiFall {
+            0% { transform: translate(var(--x-start), -10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x-end), 110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute; 
+            width: var(--size); 
+            height: var(--size);
+            background-color: var(--color);
+            animation-name: confettiFall;
+            animation-duration: var(--duration);
+            animation-delay: var(--delay);
+            animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1); 
+            animation-fill-mode: forwards;
+            pointer-events: none;
+            border-radius: var(--border-radius); 
+            z-index: 99; 
+            opacity: 0.9;
+            filter: brightness(1.3); 
+        }
+
+        /* --- STREAMER ANİMASYONU --- */
+        @keyframes streamerFlow {
+            0% { transform: translateY(-100%) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
+        }
+
+        .streamer {
+            position: absolute;
+            width: 3px; 
+            height: 80px; 
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color), var(--tertiary-color)); 
+            left: var(--left);
+            top: -15vh; 
+            animation: streamerFlow var(--duration) cubic-bezier(0.4, 0.0, 0.2, 1) var(--delay) infinite; 
+            pointer-events: none;
+            z-index: 9;
+            border-radius: 1.5px;
+            box-shadow: 0 0 7px rgba(255, 255, 255, 0.7); 
+        }
+
+        /* --- YILDIZ PARILTISI ANİMASYONU --- */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); } 
+        }
+
+        .star {
+            position: absolute;
+            background-color: var(--secondary-color);
+            box-shadow: 0 0 12px var(--secondary-color), 0 0 25px var(--primary-color);
+            width: 7px; height: 7px;
+            border-radius: 50%; 
+            opacity: 0;
+            animation: sparkle var(--duration) ease-in-out var(--delay) infinite alternate;
+            pointer-events: none;
+            z-index: 12; 
+        }
+        .star.cross::before, .star.cross::after {
+            content: '';
+            position: absolute;
+            background-color: inherit;
+            border-radius: inherit;
+            width: 150%; height: 2px;
+            top: calc(50% - 1px);
+            left: -25%;
+        }
+        .star.cross::before { transform: rotate(0deg); }
+        .star.cross::after { transform: rotate(90deg); }
+
+        /* --- MUM EFEKTİ --- */
+        .candle-container {
+            position: fixed; 
+            bottom: 0;
+            left: var(--left);
+            transform: translateX(-50%);
+            z-index: 20; 
+            opacity: 0;
+            animation: fadeInCandle 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards 3s; 
+        }
+
+        @keyframes fadeInCandle {
+            to { opacity: 1; }
+        }
+
+        .candle {
+            width: 30px; 
+            height: 70px; 
+            background: linear-gradient(to top, #f0e68c, #ffd700); 
+            border-radius: 5px 5px 3px 3px;
+            position: relative;
+            box-shadow: inset 0 -3px 5px rgba(0,0,0,0.3);
+        }
+
+        .wick {
+            width: 3px; 
+            height: 12px; 
+            background-color: #333;
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .flame {
+            width: 25px; 
+            height: 30px; 
+            background: radial-gradient(circle at 50% 0, #FFD700 0%, #FFA500 50%, #FF4500 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute; top: -35px; left: 50%;
+            transform: translateX(-50%) scale(1);
+            filter: blur(2px);
+            box-shadow: 0 0 18px 6px #FFD700, 0 0 30px 10px rgba(255,165,0,0.8); 
+            animation: flicker 0.2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); filter: blur(2px); opacity: 1; }
+            50% { transform: translateX(-50%) scale(0.95); filter: blur(1.5px); opacity: 0.95; }
+            100% { transform: translateX(-50%) scale(1.05); filter: blur(2.5px); opacity: 1; }
+        }
+
+        /* --- MAYTAP EFEKTİ --- */
+        .sparkler-container {
+            position: fixed; 
+            bottom: 0;
+            left: var(--left);
+            transform: translateX(-50%);
+            z-index: 20;
+            opacity: 0;
+            animation: fadeInSparkler 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards 3.5s;
+            width: 60px; 
+            height: 100px; 
+            display: flex; 
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        @keyframes fadeInSparkler {
+            to { opacity: 1; }
+        }
+
+        .sparkler-stick {
+            width: 5px; 
+            height: 60px; 
+            background-color: #555;
+            position: absolute; bottom: 0; 
+            border-radius: 3px;
+        }
+
+        .sparkler-glow {
+            position: absolute; top: -15px; 
+            width: 20px; 
+            height: 20px; 
+            background-color: #FFF; border-radius: 50%;
+            filter: blur(7px); 
+            box-shadow: 0 0 15px #FFF, 0 0 30px #FFD700; 
+            animation: sparklerGlow 0.5s infinite alternate;
+        }
+
+        @keyframes sparklerGlow {
+            0% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Maytap Parçacıkları Animasyonu */
+        @keyframes sparkParticle {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; filter: brightness(1); }
+            100% { 
+                transform: translate(var(--x), var(--y)) scale(0); 
+                opacity: 0; 
+                filter: brightness(2);
+            }
+        }
+
+        .sparkler-particle {
+            position: absolute;
+            bottom: 60px; 
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color);
+            border-radius: 50%;
+            width: var(--size);
+            height: var(--size);
+            animation: sparkParticle var(--duration) cubic-bezier(0.2, 0.8, 0.6, 1.2) forwards; 
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundMusic" src="muzik.mp3" preload="auto" loop></audio>
+    
+    <div class="overlay"></div>
+
+    <div class="celebration-box">
+        <h1>İYİ Kİ DOĞDUN KRALİÇE HEDİYEMMMM! 👑</h1>
+        <p id="messageText">
+            "Canım Kraliçem, Rapunzelim, Divuuuneem... <br><br>
+            İyi ki doğdun, iyi ki bu dünyaya adım attın ve iyi ki benim dünyamada adım attın. Benim amacım hayatının en güzel yıllarından günler çalmak değil, benim amacım her yeni yaşında, her yeni gününde hayatına bir parça daha mutluluk katabilmek. Yeni yaşında öyle kararlar al ki; ne son gülüşün, ne son mutluluğun, ne de son sevilişin olsun. Kırgınlıkların, hüzünlerin mutsuzlukların ve acıların son olsun. Sağlığın sevdiklerinin kalbini asla kırmasın. Yeni yaşın belki ailenden madden uzak ama manen her zaman onlarla olsun. Doğum günün kutlu olsun. <br><br>
+            Sonsuz sevgi ve mutlulukla bidbidiimmmmm, Yuuucinninnnnnn."
+        </p>
+    </div>
+
+    <div class="candle-container" style="--left: 10%;">
+        <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+        </div>
+    </div>
+    <div class="candle-container" style="--left: 90%;">
+        <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <div class="sparkler-container" style="--left: 30%;">
+        <div class="sparkler-stick"></div>
+        <div class="sparkler-glow"></div>
+    </div>
+    <div class="sparkler-container" style="--left: 70%;">
+        <div class="sparkler-stick"></div>
+        <div class="sparkler-glow"></div>
+    </div>
+
+
+    <script>
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const colors = ['var(--secondary-color)', 'var(--primary-color)', 'var(--text-color-light)', '#3498DB', '#A020F0', '#E74C3C', '#2ECC71'];
+        const shapes = ['50%', '0', '15%']; 
+
+        function startMusicFromPreviousPosition() {
+            const storedTime = localStorage.getItem('musicPlaybackTime');
+            if (storedTime) {
+                backgroundMusic.currentTime = parseFloat(storedTime);
+                localStorage.removeItem('musicPlaybackTime'); 
+            }
+            backgroundMusic.play().catch(error => {
+                console.warn("Müzik otomatik oynatılamadı. Kullanıcı etkileşimi gerekiyor olabilir:", error);
+            });
+        }
+
+        // --- KONFETİ YARATMA ---
+        function createConfetti() {
+            const confettiCount = 150; 
+            for(let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                const startX = Math.random() * 100;
+                confetti.style.setProperty('--x-start', startX + 'vw');
+                
+                const endX = startX + (Math.random() * 60 - 30); 
+                confetti.style.setProperty('--x-end', endX + 'vw');
+
+                confetti.style.setProperty('--size', (Math.random() * 12 + 8) + 'px'); 
+                confetti.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+                confetti.style.setProperty('--duration', (Math.random() * 3 + 5) + 's'); 
+                confetti.style.setProperty('--delay', (Math.random() * 3) + 's'); 
+                confetti.style.setProperty('--border-radius', shapes[Math.floor(Math.random() * shapes.length)]);
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // --- STREAMER YARATMA ---
+        function createStreamers(count) {
+            for (let i = 0; i < count; i++) {
+                const streamer = document.createElement('div');
+                streamer.className = 'streamer';
+                streamer.style.setProperty('--left', Math.random() * 100 + 'vw');
+                streamer.style.setProperty('--duration', (Math.random() * 6 + 8) + 's'); 
+                streamer.style.setProperty('--delay', (Math.random() * 7) + 's'); 
+                document.body.appendChild(streamer);
+            }
+        }
+
+        // --- YILDIZ YARATMA ---
+        function createStars(count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star ' + (Math.random() > 0.5 ? 'cross' : ''); 
+                const side = Math.random() < 0.5 ? 'left' : 'right';
+                const position = Math.random() * 15; 
+                if (side === 'left') {
+                    star.style.left = `${position}vw`;
+                } else {
+                    star.style.right = `${position}vw`;
+                }
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.setProperty('--duration', (Math.random() * 2 + 2) + 's');
+                star.style.setProperty('--delay', (Math.random() * 2.5) + 's');
+                document.body.appendChild(star);
+            }
+        }
+
+        // --- MAYTAP PARÇACIKLARI YARATMA ---
+        function createSparklerParticles(container) {
+            const sparklerColors = ['#FFF', '#FFD700', '#FFA500', '#FF4500'];
+            for (let i = 0; i < 30; i++) { 
+                const particle = document.createElement('div');
+                particle.className = 'sparkler-particle';
+                
+                particle.style.setProperty('--color', sparklerColors[Math.floor(Math.random() * sparklerColors.length)]);
+                particle.style.setProperty('--size', (Math.random() * 3 + 1.5) + 'px'); 
+                particle.style.setProperty('--duration', (Math.random() * 1.0 + 0.8) + 's'); 
+
+                const angle = (Math.random() * 60) + 60; 
+                const distance = Math.random() * 60 + 30; 
+                
+                const angleRad = angle * (Math.PI / 180);
+                const translateX = distance * Math.cos(angleRad); 
+                const translateY = -distance * Math.sin(angleRad); 
+
+                particle.style.setProperty('--x', `${translateX}px`);
+                particle.style.setProperty('--y', `${translateY}px`);
+
+                container.appendChild(particle);
+
+                particle.addEventListener('animationend', () => {
+                    particle.remove();
+                });
+            }
+        }
+
+        // Maytapları belirli aralıklarla tetikleme
+        function startSparklers() {
+            document.querySelectorAll('.sparkler-container').forEach(container => {
+                setInterval(() => {
+                    createSparklerParticles(container);
+                }, 100); 
+            });
+        }
+
+        // --- SAYFA YÜKLENDİĞİNDE BAŞLAT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            startMusicFromPreviousPosition();
+
+            createConfetti();
+            setTimeout(createConfetti, 400); 
+            setTimeout(createConfetti, 800); 
+
+            createStreamers(50); 
+            createStars(40);     
+
+            setTimeout(startSparklers, 4000); 
+
+            setTimeout(() => {
+                document.querySelectorAll('.confetti').forEach(c => c.remove());
+            }, 10000); 
+        });
+    </script>
+</body>
+</html>

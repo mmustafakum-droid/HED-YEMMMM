@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEDİYEM'E DİVUNESİNDEN</title>
+    
+    <style>
+        /* FONTLAR VE GENEL SIFIRLAMALAR */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            /* PC EKRANINA SIĞMA VE KAYDIRMAMA GARANTİSİ */
+            margin: 0; padding: 0; 
+            height: 100vh; width: 100vw; 
+            overflow: hidden; /* Kaydırma çubuklarını engeller */
+
+            display: flex; justify-content: center; align-items: center;
+            background-color: #0A0A30; 
+            background-image: url('background.jpg'); 
+            background-size: cover; background-position: center;
+            color: #F0F0F0; font-family: 'Open Sans', sans-serif;
+            text-align: center; 
+            position: relative; 
+        }
+
+        /* SAHNE GENEL STİLİ */
+        .stage {
+            padding: 30px; 
+            max-width: 800px; /* PC ekranında çok genişlemeyi engeller */
+            width: 85%; 
+            border-radius: 15px;
+            box-sizing: border-box; 
+            background: rgba(10, 10, 48, 0.95); 
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 0 0 15px #FFD700; 
+            
+            position: absolute; 
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%); 
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100; 
+        }
+
+        #stage1 { display: flex; } 
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em; margin-bottom: 20px;
+            color: #FFD700; 
+        }
+        p {
+            font-size: 1.4em; margin-bottom: 40px; font-weight: 600; line-height: 1.5;
+        }
+
+        /* BUTON GENEL STİLİ */
+        .button {
+            padding: 15px 30px; font-size: 1.2em; font-weight: 700;
+            border: 2px solid #FFD700; 
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            margin: 10px; 
+            outline: none;
+            white-space: nowrap; 
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.6); 
+        }
+        
+        /* ÖZEL BUTON STİLLERİ */
+        #forgiveYes { 
+            background-color: #27AE60; 
+            color: white; 
+            min-width: 120px;
+            transition: transform 0.3s ease, background-color 0.5s ease, font-size 0.3s ease; 
+            z-index: 1000; 
+            display: inline-block;
+            /* YENİ: Başlangıçta daha büyük EVET butonu */
+            transform: scale(1.2); 
+            font-size: 1.5em; 
+        }
+        
+        #forgiveNo { 
+            background-color: #E74C3C; 
+            color: white; 
+            min-width: 120px; 
+            position: static; 
+            transition: all 0.2s ease-out; 
+            opacity: 1; 
+            z-index: 999;
+        }
+
+        #buttonContainer {
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+            position: relative; /* Kaçış animasyonu için referans */
+            min-height: 100px;
+            width: 100%;
+        }
+
+        /* ULTIMATE MOD: Ekranı Kaplayan EVET Butonu */
+        .ultimate-yes-mode {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            font-size: 3.5em !important; /* YENİ: Metin taşmasını önlemek için uygun boyut */
+            display: flex !important;
+            align-items: center;
+            justify-content: center !important;
+            background: radial-gradient(circle, #FF69B4 0%, #E74C3C 100%) !important; 
+            z-index: 9999 !important;
+            transform: none !important; 
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5) !important;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundMusic" src="muzik.mp3" preload="auto" loop></audio> 
+
+    <div id="stage1" class="stage">
+        <h1>HOŞ GELDİN KAİNAT GÜZELİ KRALİÇE HEDİYE</h1>
+        <p>Biraz sakinleşmen için önce bir müzik başlatalım :) Alttaki butona tıklar mısın?</p>
+        <button id="musicButton" class="button">Müziği Oynat 🎵</button>
+    </div>
+    
+    <div id="stageForgiveness" class="stage">
+        <h1 id="forgivenessTitle">BİR ŞEY SORMAM GEREKİYOR</h1>
+        <p id="forgivenessText" style="color: #FFD700;">Beni affeder misin? 🙏</p>
+        
+        <div id="buttonContainer">
+            <button id="forgiveYes" class="button">EVET</button>
+            <button id="forgiveNo" class="button">HAYIR</button>
+        </div>
+    </div>
+
+    <div id="stage2" class="stage">
+        <h1>GÖREV:KİM OLDUĞUNU KANITLA KRALİÇE HEDİYE SEN MİSİN?</h1>
+        <p>Bu mesajı yalnızca Kraliçe HEDİYE okuyabilir. Kilidi açmak için <strong>7 soruluk</strong> kritik anketi çözüp Kraliçe HEDİYE olduğunu doğrulaman gerekiyor.</p>
+        <button id="startButton" class="button">BAŞLA! 🚀</button>
+    </div>
+    
+    <div id="stage3" class="stage">
+        <h2>KOD KIRMA <span id="questionNumber">1</span> / 7</h2>
+        <p id="questionText"></p>
+        <div id="answerArea" style="width: 100%;"></div>
+    </div>
+
+    <div id="stage4" class="stage">
+        <h1 style="color: #FFD700;">VERİ ANALİZİ YAPILIYOR...</h1>
+        <p style="color: white;">Cevaplar Yuuucinn- Rapunzel sürekliliğinde kontrol ediliyor. Lütfen bekleyin.</p>
+    </div>
+
+    <div id="stage5" class="stage">
+        <h1 id="resultTitle">SONUÇ</h1>
+        <p id="resultText"></p>
+        <div id="surpriseArea"></div>
+    </div>
+
+    <script>
+        // --- DEĞİŞKENLER ---
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const allStages = document.querySelectorAll('.stage');
+        const stageForgiveness = document.getElementById('stageForgiveness');
+        const forgiveYesButton = document.getElementById('forgiveYes');
+        const forgiveNoButton = document.getElementById('forgiveNo');
+        const forgivenessTitle = document.getElementById('forgivenessTitle');
+        const forgivenessText = document.getElementById('forgivenessText');
+        
+        let noClickCount = 0;
+        let baseScale = 1.2; // Başlangıçta EVET butonu 1.2 kat büyük
+        const scaleMultiplier = 1.6; // Her tıkta büyüme çarpanı
+
+        // --- BUTON VE SAHNE GEÇİŞLERİ ---
+
+        function showStage(stageElement) {
+            allStages.forEach(stage => stage.style.display = 'none');
+            stageElement.style.display = 'flex';
+        }
+
+        document.getElementById('musicButton').addEventListener('click', function() {
+            backgroundMusic.play().catch(error => { console.log("Müzik hatası:", error); });
+            showStage(document.getElementById('stageForgiveness'));
+        });
+
+        // EVET Butonu Tıklaması (NORMALLEŞTİRME VE İLERLEME)
+        forgiveYesButton.addEventListener('click', function() {
+            // Ultimate modu sıfırla
+            forgiveYesButton.style.transform = `scale(${baseScale})`;
+            forgiveYesButton.classList.remove('ultimate-yes-mode');
+            forgiveYesButton.textContent = 'EVET';
+            
+            // Gizlenenleri geri getir
+            forgivenessTitle.classList.remove('hidden');
+            forgivenessText.classList.remove('hidden');
+            
+            // Hayır butonunu sıfırla ve görünür yap
+            forgiveNoButton.style.position = 'static'; 
+            forgiveNoButton.style.transform = 'none'; 
+            forgiveNoButton.style.opacity = '1';
+            forgiveNoButton.style.display = 'inline-block';
+            forgiveNoButton.textContent = 'HAYIR';
+            
+            noClickCount = 0;
+            showStage(document.getElementById('stage2'));
+        });
+
+        // HAYIR BUTONU ETKİLEŞİMİ (DİNAMİK BÜYÜME VE AKILLI KAÇIŞ)
+        // ---------------------------------------------------------
+        // GÜNCELLEME: ÇAKIŞMA KONTROLÜ OPTİMİZASYONU İLE ÜST ÜSTE GELME ENGELLENDİ
+        forgiveNoButton.addEventListener('click', function() {
+            noClickCount++;
+            
+            if (noClickCount === 1) {
+                forgiveNoButton.style.position = 'absolute'; // Kaçış başlıyor
+            }
+            
+            // EVET Butonu Büyümesi:
+            const currentScale = baseScale * Math.pow(scaleMultiplier, noClickCount);
+            forgiveYesButton.style.transform = `scale(${currentScale})`;
+            forgiveYesButton.textContent = `EVET`;
+
+            // NİHAİ ADIM KONTROLÜ (5. tıklamadan sonra)
+            if (noClickCount >= 5) { 
+                
+                // KULLANICIYI ZORLAMA MEKANİZMASI
+                forgiveYesButton.style.transform = 'none'; 
+                forgiveYesButton.classList.add('ultimate-yes-mode');
+                // Metin küçültüldü
+                forgiveYesButton.innerHTML = "BENİ AFFETTİN! ❤️❤️❤️ <br><span style='font-size:0.5em;'> (Affetme Butonuna Tıkla ve İlerleyebilirsin)</span>"; 
+                
+                // Başlıkları ve HAYIR butonunu GİZLE (başka seçenek bırakma)
+                forgivenessTitle.classList.add('hidden');
+                forgivenessText.classList.add('hidden');
+                forgiveNoButton.style.display = 'none'; 
+                
+            } else {
+                
+                // --- GÜNCEL KONUMLANDIRMA VE ÇAKIŞMA TESTİ ---
+                const stageRect = stageForgiveness.getBoundingClientRect();
+                const noButtonRect = forgiveNoButton.getBoundingClientRect();
+                const yesButtonRect = forgiveYesButton.getBoundingClientRect();
+                const stagePadding = 30; // CSS'den gelen padding
+                const buffer = 30; // Ekstra güvenlik boşluğu (çakışma mesafesi)
+
+                // EVET Butonunun sahne içindeki göreceli koordinatlarını bul
+                const yesLeft = yesButtonRect.left - stageRect.left;
+                const yesTop = yesButtonRect.top - stageRect.top;
+                const yesRight = yesLeft + yesButtonRect.width;
+                const yesBottom = yesTop + yesButtonRect.height;
+
+                let randomX, randomY;
+                let isOverlapping = true;
+                let attempts = 0;
+
+                // Boş yer bulana kadar döngü (max 100 deneme)
+                while (isOverlapping && attempts < 100) {
+                    // Rastgele bir konum üret (sahne sınırları dahilinde)
+                    randomX = Math.random() * (stageRect.width - noButtonRect.width - 2 * stagePadding) + stagePadding;
+                    randomY = Math.random() * (stageRect.height - noButtonRect.height - 2 * stagePadding) + stagePadding;
+
+                    // Hayır butonunun olası yeni sınırları (sahneye göre)
+                    const noLeft = randomX;
+                    const noTop = randomY;
+                    const noRight = randomX + noButtonRect.width;
+                    const noBottom = randomY + noButtonRect.height;
+
+                    // Çakışma kontrolü: Eğer iki dikdörtgen, aralarındaki tampon bölge ile bile kesişmiyorsa (güvenli) döngü biter
+                    // Mantık: Biri diğerinin tamamen solunda, sağında, üstünde veya altındaysa çakışma YOKTUR.
+                    if (noRight + buffer < yesLeft || 
+                        noLeft - buffer > yesRight || 
+                        noBottom + buffer < yesTop || 
+                        noTop - buffer > yesBottom) {
+                        isOverlapping = false;
+                    }
+                    attempts++;
+                }
+
+                // Hesaplanan güvenli konuma gönder
+                forgiveNoButton.style.left = `${randomX}px`;
+                forgiveNoButton.style.top = `${randomY}px`;
+                forgiveNoButton.style.transform = 'none'; // Konumlandırma için translate'i sıfırla
+
+                // Hayır butonu metni:
+                let noText = 'HAYIR';
+                if (noClickCount === 1) noText = 'Bir Daha Düşün';
+                else if (noClickCount === 2) noText = 'Yapma...';
+                else if (noClickCount === 3) noText = 'Lütfen Hayır deme!';
+                else if (noClickCount === 4) noText = 'Son Şansın! 😭'; // Son Şansınız Metni
+                forgiveNoButton.textContent = noText;
+            }
+        });
+        
+        // --- SORU AŞAMALARI LOGİĞİ (Aynı Kaldı) ---
+
+        document.getElementById('startButton').addEventListener('click', function() {
+            showStage(document.getElementById('stage3'));
+            loadQuestion(0);
+        });
+
+        const questions = [
+            { text: "EVRENİN EN GÜZELİ AYNI ZAMANDA İRAN KRALİÇESİNİN ADI NEDİR?", answers: ["KLEOPATRA", "HEDİYE MORADNİA", "ELİZABETH"], correct: "HEDİYE MORADNİA" },
+            { text: "KRALİÇENİN EN SEVDİĞİ İÇECEK HANGİSİDİR?", answers: ["KAHVE", "ÇAY", "SÜT"], correct: "SÜT" }, 
+            { text: "KRALİÇE HEDİYE'NİN EN ÇOK SEVDİĞİ OJE NE RENKTİR?", answers: ["SHİNE", "GRİ", "PEMBE"], correct: "SHİNE" },
+            { text: "KRALİÇENİN KALBİNİ KIRAN ODUN KİMDİR?", answers: ["YUCİN", "SEYYİD", "OKULDAKİ KIZLAR"], correct: "YUCİN" },
+            { text: "KRALİÇENİN SAÇLARI NE KADAR UZUNDUR?", answers: ["10 CM", "RAPUNZEL KADAR", "KISADIR"], correct: "RAPUNZEL KADAR" },
+            { text: "KRALİÇENİN EN SEVDİĞİ ŞARKICI KİMDİR?", answers: ["LEVEL C5", "DUA LİPA", "HAAMİM"], correct: "HAAMİM" },
+            { text: "KRALİÇE EN ÇOK NERDE YÜRÜYÜŞ YAPMAYI SEVER?", answers: ["YAĞMURLU İSTANBUL SOKAKLARINDA", "DEDESİNİN ARKA BAHÇESİNDE", "KOŞU BANDINDA"], correct: "DEDESİNİN ARKA BAHÇESİNDE" }
+        ];
+        
+        let currentQuestionIndex = 0;
+        let correctAnswersCount = 0;
+
+        function loadQuestion(index) {
+            const questionText = document.getElementById('questionText');
+            const questionNumber = document.getElementById('questionNumber');
+            const answerArea = document.getElementById('answerArea');
+
+            answerArea.innerHTML = ''; 
+            if (index >= questions.length) {
+                finishGame();
+                return;
+            }
+
+            const q = questions[index];
+            questionNumber.textContent = index + 1;
+            questionText.textContent = q.text;
+
+            q.answers.forEach(answer => {
+                const btn = document.createElement('button');
+                btn.textContent = answer;
+                btn.className = 'button answer-button';
+                btn.onclick = () => handleAnswer(answer, q.correct);
+                answerArea.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selected, correct) {
+            if (selected === correct) correctAnswersCount++;
+            currentQuestionIndex++;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function finishGame() {
+            const resultTitle = document.getElementById('resultTitle');
+            const resultText = document.getElementById('resultText');
+            const surpriseArea = document.getElementById('surpriseArea');
+
+            showStage(document.getElementById('stage4'));
+            
+            setTimeout(() => {
+                showStage(document.getElementById('stage5'));
+
+                if ((correctAnswersCount / questions.length) * 100 >= 80) {
+                    document.body.style.backgroundImage = "none";
+                    document.body.style.backgroundColor = "#8E44AD"; 
+                    resultTitle.textContent = "TEBRİKLER KRALİÇE HEDİYE! 🎉";
+                    resultText.innerHTML = `Mükemmel bir başarı! Evrenin en güzel kraliçesi olduğunuz kanıtlandı.`;
+                    
+                    surpriseArea.innerHTML = `
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <h3 style="color: #FFD700;">🎁 ÖZEL SÜRPRİZ MESAJI 🎁</h3>
+                            <p>Beni affettiğin için teşekkür ederim.</p>
+                            <p>SENİ ÇOK SEVİYORUM DİVUUUNEEMMM ⭐</p>
+                        </div>
+                    `;
+                    startConfetti(); 
+                    
+                    const redirectButton = document.createElement('button');
+                    redirectButton.textContent = "Sürprize Geç!";
+                    redirectButton.className = 'button';
+                    redirectButton.style.marginTop = '20px';
+                    redirectButton.style.backgroundColor = '#FF69B4';
+                    redirectButton.style.borderColor = '#FFD700';
+                    redirectButton.onclick = () => {
+                        window.location.href = "dogum_gunu_surprizi.html";
+                    };
+                    surpriseArea.appendChild(redirectButton);
+                    
+                } else {
+                    resultTitle.textContent = "GÖREV TAMAMLANDI";
+                    resultText.innerHTML = `Cevaplar kontrol edildi.<br>Belki "Hayır" butonuna basmayı denemeliydiniz? :)`;
+                }
+            }, 3000); 
+        }
+
+        function startConfetti() {
+            for(let i=0; i<50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                confetti.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+                document.body.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
